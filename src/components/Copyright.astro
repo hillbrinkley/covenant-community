@@ -1,23 +1,18 @@
 ---
 import { SITE } from '../data/site';
+import { easternYear } from '../lib/eastern-time';
 
-// Year at build time, in Eastern time. The script below keeps it current in the browser,
+// Year at build time, in Eastern time. The page script refreshes it in the browser,
 // so it rolls over at midnight on January 1 (Eastern) even without a new deploy.
-const year = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date());
+const year = easternYear();
 ---
 
 <div class="copyright">
   <p>
-    Copyright © <span data-copyright-year>{year}</span><br />
+    Copyright © <span data-eastern-year>{year}</span><br />
     {SITE.fullName}
   </p>
 </div>
-
-<script is:inline>
-  document.querySelectorAll('[data-copyright-year]').forEach((el) => {
-    el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date());
-  });
-</script>
 
 <style>
   .copyright {
