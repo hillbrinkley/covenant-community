@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+
+<Base title={`Page not found | ${SITE.name}`} noindex>
+  <main id="main" class="not-found">
+    <h1 class="heading2">Page not found</h1>
+    <p class="body-text">Sorry, that page doesn't exist.</p>
+    <a class="not-found__link" href="/">Go to the home page</a>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    place-content: center;
+    gap: var(--space-1);
+    min-height: 100dvh;
+    padding: var(--space-1-5);
+    text-align: center;
+  }
+
+  .not-found__link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

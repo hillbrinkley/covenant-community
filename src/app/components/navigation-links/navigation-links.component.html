@@ -1,7 +1,0 @@
-<nav class="navigation-links-nav" [class]="rootClassName()" aria-label="Main">
-  @for (link of links; track link.target) {
-    <a class="navigation-links-text navbar-link" [href]="'#' + link.target" (click)="navigate.emit()">{{
-      link.label
-    }}</a>
-  }
-</nav>
