@@ -1,8 +1,15 @@
 <footer class="footer-footer section-container">
   <div class="footer-max-width max-content-container">
     <div class="footer-container">
-      <a (click)="home()" class="clickable">
-        <img alt="image" src="/assets/logos/logo.png" class="footer-logo" />
+      <a href="#home-scroll" class="clickable" aria-label="Back to top">
+        <img
+          alt="Covenant Community Church"
+          src="/assets/logos/logo.webp"
+          width="600"
+          height="208"
+          loading="lazy"
+          class="footer-logo"
+        />
       </a>
       <div class="footer-text content-Light">
         <div class="info-box">
@@ -10,8 +17,9 @@
           <br />
 
           <a
-            href="https://maps.apple.com/?address=20795%20Lynchburg%20Hwy,%20Forest,%20VA%20%2024551,%20United%20States&ll=37.305778,-79.287286&q=20795%20Lynchburg%20Hwy"
+            href="https://www.google.com/maps/search/?api=1&query=19+Fairlane+Rd,+Martinsville,+VA+24112"
             target="_blank"
+            rel="noopener"
           >
             <p>19 Fairlane Rd, Martinsville, VA, 24112</p>
           </a>
@@ -19,16 +27,19 @@
           <span><b>Contact Us:</b></span>
           <br />
 
-          <a href="tel:3306850989" target="_blank"><p>(330) 685-0989</p> </a>
+          <a href="tel:+13306850989"><p>(330) 685-0989</p> </a>
 
-          <a href="mailto:info@covenantofsnowcreek.com" target="_blank">
+          <a href="mailto:info@covenantofsnowcreek.com">
             <p>info@covenantofsnowcreek.com</p>
           </a>
         </div>
         <a
           href="https://www.facebook.com/CovenantCommunityChurch1/"
           target="_blank"
+          rel="noopener"
+          aria-label="Facebook"
           ><svg
+            aria-hidden="true"
             viewBox="0 0 448 512"
             style="width: 24px; fill: rgb(33, 33, 33)"
           >
@@ -40,8 +51,11 @@
         <a
           href="https://open.spotify.com/show/7BqnlkGj61lLLvIkW3tttS?si=1018874b7c024cec"
           target="_blank"
+          rel="noopener"
+          aria-label="Sermons on Spotify"
         >
           <svg
+            aria-hidden="true"
             viewBox="0 0 496 512"
             style="width: 24px; margin-left: 10px; fill: rgb(33, 33, 33)"
           >
@@ -53,7 +67,10 @@
         <a
           href="https://open.spotify.com/playlist/0s4Nl4q3hJTUghGFN0Mj5z?si=e8e3a11c0a6e4c60"
           target="_blank"
+          rel="noopener"
+          aria-label="Worship playlist on Spotify"
           ><svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 512 512"
             style="width: 24px; margin-left: 10px; fill: rgb(33, 33, 33)"
@@ -64,51 +81,13 @@
         ></a>
       </div>
     </div>
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="Footer">
       <div class="footer-container">
         <br />
-        <span class="footer-link" (click)="services()">Sermons</span>
-        <span class="footer-link" (click)="location()">Location</span>
-        <span class="footer-link" (click)="about()">About</span>
-        <span class="footer-link" (click)="statement()">Beliefs</span>
+        @for (link of links; track link.target) {
+          <a class="footer-link" [href]="'#' + link.target">{{ link.label }}</a>
+        }
       </div>
-    </div>
+    </nav>
   </div>
 </footer>
-<!--
-<footer class="footer-footer section-container">
-  <div class="footer-max-width max-content-container">
-    <div class="footer-container">
-      <a class="clickable">
-        <img alt="image" src="/assets/logos/red.png" class="footer-logo" />
-      </a>
-      <span class="footer-text content-Light">
-        <a
-          href="https://maps.apple.com/?address=20795%20Lynchburg%20Hwy,%20Forest,%20VA%20%2024551,%20United%20States&ll=37.305778,-79.287286&q=20795%20Lynchburg%20Hwy"
-          target="_blank"
-        >
-          <b>Main Shop:</b><br />
-          20795 Lynchburg Hwy.
-          <br />Forest, VA, 24551
-        </a>
-        <br />
-        <b>Contact Us:</b>
-        <br />
-        <a href="tel:4344730160"> (434) 473-0160 </a>
-        <br />
-        <a href="mailto:info@apexcollisioncenters.com" target="_blank">
-          info@apexcollisioncenters.com
-        </a>
-      </span>
-    </div>
-    <div class="footer-links">
-      <div class="footer-container">
-        <br />
-        <span class="footer-link">Services</span>
-        <span class="footer-link">Location</span>
-        <span class="footer-link">About</span>
-        <span class="footer-link">FAQ</span>
-      </div>
-    </div>
-  </div>
-</footer> -->

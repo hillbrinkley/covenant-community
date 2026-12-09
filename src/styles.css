@@ -1,4 +1,15 @@
+/* Poppins SemiBold, self-hosted (previously loaded from Google Fonts). */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/poppins-latin-600-normal.woff2") format("woff2");
+}
+
 :root {
+  /* Lets <details> sections animate open to their natural height. */
+  interpolate-size: allow-keywords;
   --dl-size-size-large: 144px;
   --dl-size-size-small: 48px;
   --dl-size-size-medium: 96px;
@@ -30,7 +41,6 @@
   --dl-color-backgrounds-green: #2b584dff;
   --dl-color-backgrounds-purple: #623373ff;
   --dl-color-backgrounds-primary: #be1e2e;
-  /* #fa7930ff; */
   --dl-color-backgrounds-darkblue: #364570ff;
   --dl-space-space-oneandhalfunits: 24px;
   --dl-color-backgrounds-lightgreen: #9cbec6ff;
@@ -259,4 +269,24 @@
   .sundays {
     font-size: 1.6em;
   }
+}
+
+html {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+}
+
+body {
+  font-weight: 400;
+  font-style: normal;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.1;
+  color: var(--dl-color-grays-dark100);
+  background-color: var(--dl-color-grays-white100);
+}
+
+::placeholder {
+  color: #63667066;
 }

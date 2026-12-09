@@ -1,26 +1,17 @@
-import { Component } from '@angular/core';
-import { Title, Meta } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+import { Copyright } from '../../components/copyright/copyright.component';
+import { Footer } from '../../components/footer/footer.component';
+import { Navbar } from '../../components/navbar/navbar.component';
+import { BELIEFS } from './beliefs';
 
 @Component({
   selector: 'app-home',
+  imports: [Navbar, Footer, Copyright],
   templateUrl: 'home.component.html',
-  styleUrls: ['home.component.css'],
+  styleUrl: 'home.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
-  rawvapm: string = ' ';
-  rawjd4y: string = ' ';
-  rawxctf: string = ' ';
-  rawxcxw: string = ' ';
-  rawev7g: string = ' ';
-  rawjrjx: string = ' ';
-
-  constructor(private title: Title, private meta: Meta) {
-    this.title.setTitle('Covenant Community Church | Snow Creek');
-    this.meta.addTags([
-      {
-        property: 'og:title',
-        content: 'Covenant Community Church | Snow Creek',
-      },
-    ]);
-  }
+  protected readonly beliefs = BELIEFS;
 }

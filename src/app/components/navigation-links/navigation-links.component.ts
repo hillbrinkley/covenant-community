@@ -1,72 +1,28 @@
-import { Component, Input } from '@angular/core';
-import { ViewportScroller } from '@angular/common';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+
+export interface NavLink {
+  label: string;
+  target: string;
+}
+
+/** In-page sections, shared by the header and the footer. */
+export const NAV_LINKS: readonly NavLink[] = [
+  { label: 'Sermons', target: 'services' },
+  { label: 'Location', target: 'location' },
+  { label: 'About', target: 'about' },
+  { label: 'Beliefs', target: 'statement' },
+];
 
 @Component({
   selector: 'navigation-links',
   templateUrl: 'navigation-links.component.html',
-  styleUrls: ['navigation-links.component.css'],
+  styleUrl: 'navigation-links.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavigationLinks {
-  @Input()
-  text2: string = 'Location';
-  @Input()
-  text3: string = 'About';
-  @Input()
-  text4: string = 'Beliefs';
-  @Input()
-  rootClassName: string = '';
+  readonly rootClassName = input('');
+  /** Fires after a link is chosen, so the mobile menu can close. */
+  readonly navigate = output<void>();
 
-  @Input()
-  text: string = 'Home';
-  @Input()
-  text1: string = 'Sermons';
-
-  constructor(private scroller: ViewportScroller, private router: Router) { }
-  ngOnInit() {
-    this.router.navigate(['/']);
-  }
-
-  services() {
-    //this.scroller.scrollToAnchor("targetGreen");
-    document.getElementById('checkbox').click();
-
-    document.getElementById('services').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-      inline: 'nearest',
-    });
-  }
-
-  location() {
-    //this.scroller.scrollToAnchor("targetGreen");
-    document.getElementById('checkbox').click();
-    document.getElementById('location').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-      inline: 'nearest',
-    });
-  }
-
-  statement() {
-    //this.scroller.scrollToAnchor("targetGreen");
-    document.getElementById('checkbox').click();
-    document.getElementById('statement').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-      inline: 'nearest',
-    });
-  }
-
-  about() {
-    //this.scroller.scrollToAnchor("targetGreen");
-
-    document.getElementById('checkbox').click();
-
-    document.getElementById('about').scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-      inline: 'nearest',
-    });
-  }
+  protected readonly links = NAV_LINKS;
 }

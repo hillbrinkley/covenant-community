@@ -11,6 +11,7 @@
 }
 .navbar-logo {
   width: 180px;
+  height: auto;
 }
 .navbar-nav {
   display: flex;
@@ -125,7 +126,7 @@
     transition-delay: 2s;
   }
 
-  #menuToggle input:checked ~ ul {
+  #menuToggle input:checked ~ #menu {
     transform: none;
   }
 }

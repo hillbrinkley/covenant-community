@@ -2,13 +2,37 @@
 
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Covenant Community Church | Snow Creek</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Covenant Community Church of Snow Creek in Martinsville, Virginia. Join us Sundays at 10:30am at 19 Fairlane Rd."
+    />
+    <meta name="theme-color" content="#f7f4f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://covenantofsnowcreek.com/" />
+    <meta property="og:title" content="Covenant Community Church | Snow Creek" />
+    <meta
+      property="og:description"
+      content="To the glory of God. Join us Sundays at 10:30am in Martinsville, Virginia."
+    />
+    <meta property="og:image" content="https://covenantofsnowcreek.com/assets/photos/main.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://covenantofsnowcreek.com/" />
+    <link rel="icon" href="favicon.ico" />
 
-    <meta charset="utf-8" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f7f4f2ff" />
+    <!-- Self-hosted font and hero photo: fetch early so text and the banner appear without a flash. -->
+    <link
+      rel="preload"
+      href="assets/fonts/poppins-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/photos/main.webp" as="image" type="image/webp" fetchpriority="high" />
+
     <style data-tag="reset-style-sheet">
       html {
         line-height: 1.15;
@@ -82,68 +106,8 @@
         scroll-behavior: smooth;
       }
     </style>
-    <style data-tag="default-style-sheet">
-      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap");
-      html {
-        font-family: "Poppins", sans-serif;
-
-        font-size: 16px;
-      }
-
-      body {
-        font-weight: 400;
-        font-style: normal;
-        text-decoration: none;
-        text-transform: none;
-        letter-spacing: normal;
-        line-height: 1.1;
-        color: var(--dl-color-grays-dark100) !important;
-        background-color: var(--dl-color-grays-white100);
-      }
-    </style>
-    <!-- this is a link to the font -->
-    <link rel="stylesheet" href="https://use.typekit.net/bga7pkl.css" />
-    <link rel="icon" href="./favicon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap"
-      data-tag="font"
-    />
-    <style>
-      ::placeholder {
-        color: #63667066;
-      }
-    </style>
-    <script>
-      function lockScroll() {
-        document.body.classList.toggle("lock-scroll");
-      }
-    </script>
   </head>
   <body>
     <app-root></app-root>
-    <script>
-      window.onload = () => {
-        const runAllScripts = () => {};
-
-        const listenForUrlChanges = () => {
-          let url = location.href;
-          document.body.addEventListener(
-            "click",
-            () => {
-              requestAnimationFrame(() => {
-                if (url !== location.href) {
-                  runAllScripts();
-                  url = location.href;
-                }
-              });
-            },
-            true
-          );
-        };
-
-        runAllScripts();
-      };
-    </script>
   </body>
 </html>

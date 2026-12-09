@@ -1,14 +1,7 @@
-<nav class="navigation-links-nav" [ngClass]="rootClassName">
-  <span class="navigation-links-text navbar-link" (click)="services()">{{
-    text1
-  }}</span>
-  <span class="navigation-links-text navbar-link" (click)="location()">{{
-    text2
-  }}</span>
-  <span class="navigation-links-text navbar-link" (click)="about()">{{
-    text3
-  }}</span>
-  <span class="navigation-links-text navbar-link" (click)="statement()">{{
-    text4
-  }}</span>
+<nav class="navigation-links-nav" [class]="rootClassName()" aria-label="Main">
+  @for (link of links; track link.target) {
+    <a class="navigation-links-text navbar-link" [href]="'#' + link.target" (click)="navigate.emit()">{{
+      link.label
+    }}</a>
+  }
 </nav>

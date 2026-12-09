@@ -6,18 +6,20 @@ Angular app built for a small church in Martinsville, Va
 
 https://covenantofsnowcreek.com/
 
-## Development server
+## Development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Requires Node.js 22 or newer.
 
-## Code scaffolding
+```bash
+npm install
+npm start        # dev server at http://localhost:4200/
+npm run build    # production build in dist/covenant-community/browser/
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Upload the contents of `dist/covenant-community/browser/` (including the `.htaccess` file) to the web host.
 
-## Build
+## Editing content
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+- **Statement of Faith:** `src/app/pages/home/beliefs.ts`. Each entry is one heading; each string in `paragraphs` is one paragraph.
+- **Everything else on the page:** `src/app/pages/home/home.component.html`.
+- **Copyright year:** updates on its own each January 1 (Eastern time).
