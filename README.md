@@ -1,23 +1,32 @@
 # Covenant Community Church
 
-Angular app built for a small church in Martinsville, Va
+Website for a small church in Martinsville, Va. Built with [Astro](https://astro.build): the page is plain HTML and CSS, with a few lines of JavaScript for the mobile menu and copyright year.
 
 ## Live Site
 
 https://covenantofsnowcreek.com/
 
-## Development server
+## Development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Requires Node.js 22.23 or newer.
 
-## Code scaffolding
+```bash
+npm install
+npm run dev      # local site at http://localhost:4321/
+npm run build    # production build in dist/
+npm run check    # type-check the project
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Deployed by Vercel: pushing to the main branch deploys the live site, and other branches get preview links. Build settings and response headers are in `vercel.json`.
 
-## Build
+## Editing content
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+| What | Where |
+| --- | --- |
+| Address, phone, email, service time, social links | `src/data/site.ts` |
+| Statement of Faith | `src/data/beliefs.ts` (each string in `paragraphs` is one paragraph) |
+| Page text (About Us, Our Pastor, etc.) | `src/pages/index.astro` |
+| Photos | `src/assets/images/` (replace a file with the same name; sizes and formats are generated automatically) |
+| Colors and spacing | top of `src/styles/global.css` |
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+The copyright year updates on its own each January 1 (Eastern time).

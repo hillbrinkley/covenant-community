@@ -1,0 +1,32 @@
+---
+import { SITE } from '../data/site';
+
+// Year at build time, in Eastern time. The script below keeps it current in the browser,
+// so it rolls over at midnight on January 1 (Eastern) even without a new deploy.
+const year = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date());
+---
+
+<div class="copyright">
+  <p>
+    Copyright © <span data-copyright-year>{year}</span><br />
+    {SITE.fullName}
+  </p>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('[data-copyright-year]').forEach((el) => {
+    el.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(new Date());
+  });
+</script>
+
+<style>
+  .copyright {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
