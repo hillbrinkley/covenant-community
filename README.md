@@ -16,7 +16,7 @@ npm start        # dev server at http://localhost:4200/
 npm run build    # production build in dist/covenant-community/browser/
 ```
 
-Upload the contents of `dist/covenant-community/browser/` (including the `.htaccess` file) to the web host.
+Deployed by Vercel: pushing to the main branch deploys the live site, and other branches get preview deployments. Build settings and cache headers live in `vercel.json`.
 
 ## Editing content
 

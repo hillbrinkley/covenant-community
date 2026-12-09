@@ -22,8 +22,7 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               { "glob": "favicon.ico", "input": "src", "output": "/" },
-              { "glob": "**/*", "input": "src/assets", "output": "/assets" },
-              { "glob": ".htaccess", "input": ".", "output": "/" }
+              { "glob": "**/*", "input": "src/assets", "output": "/assets" }
             ],
             "styles": ["src/styles.css"]
           },
