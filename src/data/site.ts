@@ -7,6 +7,8 @@ export const SITE = {
     'Covenant Community Church of Snow Creek in Martinsville, Virginia. Join us Sundays at 10:30am at 19 Fairlane Rd.',
   url: 'https://covenantofsnowcreek.com',
   serviceTime: 'Sundays at 10:30am',
+  /** Pastor Tony's first day at the church; the "years serving" count in his bio goes up every August 20. */
+  pastorStartDate: '2018-08-20',
   address: {
     street: '19 Fairlane Rd',
     city: 'Martinsville',

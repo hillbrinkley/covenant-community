@@ -76,5 +76,11 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+
+    <script>
+      // Keep the copyright year and "years serving" current without a new deploy.
+      import { refreshDates } from '../lib/eastern-time';
+      refreshDates();
+    </script>
   </body>
 </html>
