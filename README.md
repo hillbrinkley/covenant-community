@@ -29,4 +29,7 @@ Deployed by Vercel: pushing to the main branch deploys the live site, and other 
 | Photos | `src/assets/images/` (replace a file with the same name; sizes and formats are generated automatically) |
 | Colors and spacing | top of `src/styles/global.css` |
 
-The copyright year updates on its own each January 1 (Eastern time).
+Two things update on their own (Eastern time), with no edits or redeploys needed:
+
+- The copyright year, each January 1.
+- Pastor Tony's "years serving" in his bio, each August 20. The start date is `pastorStartDate` in `src/data/site.ts`.
