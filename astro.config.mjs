@@ -12,9 +12,15 @@ export default defineConfig({
       name: 'Poppins',
       cssVariable: '--font-poppins',
       // Size-matched fallback so text doesn't jump when Poppins finishes loading.
+      weights: [400, 600],
       fallbacks: ['sans-serif'],
       options: {
         variants: [
+          {
+            src: ['./src/assets/fonts/poppins-latin-400-normal.woff2'],
+            weight: 400,
+            style: 'normal',
+          },
           {
             src: ['./src/assets/fonts/poppins-latin-600-normal.woff2'],
             weight: 600,

@@ -82,6 +82,8 @@ a {
    ============================================================ */
 html {
   font-family: var(--font-poppins);
+  /* SemiBold is the site's standard weight; Regular is used only where noted. */
+  font-weight: 600;
   font-size: 16px;
   line-height: 1.1;
   color: var(--color-text);
@@ -171,6 +173,10 @@ summary {
 .body-text {
   font-size: 20px;
   line-height: 1.75;
+}
+
+.body-text--regular {
+  font-weight: 400;
 }
 
 .visually-hidden {
